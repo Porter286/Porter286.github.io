@@ -3,6 +3,7 @@
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#navigation');
   const links = [...navigation.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
   const mobile = window.matchMedia('(max-width: 720px)');
 
   function closeMenu(restoreFocus = false) {
@@ -26,8 +27,8 @@
   });
   navigation.addEventListener('click', (event) => {
     const link = event.target.closest('a');
-    if (!link) return;
-    const target = document.querySelector(link.getAttribute('href'));
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
     closeMenu();
     if (target) {
       target.setAttribute('tabindex', '-1');
@@ -46,7 +47,6 @@
   }
   let scheduled = false;
   function updateCurrent() {
-    const sections = [...document.querySelectorAll('main > section[id]')];
     let current = sections[0];
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= 150) current = section;
